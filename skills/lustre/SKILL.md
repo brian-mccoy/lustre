@@ -173,4 +173,6 @@ Use variables instead of literal values.
 - Foundation (theme variables, `lustre.css`, `lustre-icons.css`, the `tauri-window` files): never edit in the app. Update with `npx shadcn@latest add @lustre/lustre-glass @lustre/icon --overwrite` (add `@lustre/tauri-window` if installed).
 - Components (`components/ui`, the launcher): edit freely. `--overwrite` replaces local edits, so check the diff first.
 
+On the maintainer's machine, foundation files are overwritten automatically whenever Lustre's `main` is pushed, so a local edit to one will be lost.
+
 A change that belongs in the foundation, or a missing icon, is made in the Lustre repo, not in the app.

@@ -12,7 +12,11 @@ Install the Lustre skill globally so coding agents know how to add and use it in
 npx skills add git@github.com:brian-mccoy/lustre.git --skill lustre -g
 ```
 
-Update it later with `npx skills update -g`.
+Update it later with `npx skills update -g`. On the machine where Lustre itself is developed, link the checkout instead so every edit is live with no update step:
+
+```sh
+ln -sfn "$PWD/skills/lustre" ~/.agents/skills/lustre
+```
 
 ## What is in the registry
 
@@ -127,6 +131,10 @@ Lustre splits into two kinds of file.
 
 - **Foundation: never edit in an app.** The theme variables, `lustre.css` and `lustre-icons.css`. Update with `npx shadcn@latest add @lustre/lustre-glass @lustre/icon --overwrite`.
 - **Components: yours to edit.** Everything under `components/ui`. Re-pull one with `--overwrite` only when you want the registry's version back; local edits to that file are replaced.
+
+### Automatic sync on the Lustre machine
+
+Pushing `main` from a Lustre checkout runs `npm run apps:sync` (a `pre-push` hook in `.githooks`, enabled by `npm install`). It builds the registry from the checkout and overwrites the foundation files in every sibling directory whose `components.json` has the `@lustre` registry, without waiting for the Pages deploy. Components are left alone, except `icon.tsx`, which ships in the same item as the icon stylesheet. Set `LUSTRE_APPS` (colon separated directories) to search elsewhere, or pass app paths: `npm run apps:sync -- ../myapp`.
 
 ## Changing Lustre
 

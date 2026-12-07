@@ -7,7 +7,9 @@
   "scripts": {
     "icons:build": "node scripts/build-icons.mjs",
     "tokens:build": "python3 scripts/build-registry.py tokens.json registry.json https://brian-mccoy.github.io/lustre",
-    "registry:build": "npm run icons:build && npm run tokens:build && shadcn build"
+    "registry:build": "npm run icons:build && npm run tokens:build && shadcn build",
+    "apps:sync": "node scripts/sync-apps.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "shadcn": "latest"
