@@ -19,7 +19,15 @@ Consequences:
 
 - Glass is never nested, and no ancestor may have `backdrop-filter`, `filter` or `opacity` below 1, or the layers lose sight of the backdrop.
 - `-webkit-backdrop-filter` is required for WebKit (Tauri on macOS).
-- It blurs web content only. Desktop blur behind a window is a native Tauri effect.
+- It blurs web content only. See below for windows.
+
+## Glass windows
+
+A window over the desktop cannot use the CSS blur: WebKit samples the desktop only incidentally and keeps stale colours. `tauri-window` therefore puts an `NSGlassEffectView` under the page, turns both backdrop filters off, and keeps Lustre's tints and rims on top.
+
+- The system window shadow outlines whatever the window draws, so it is off. The sheet draws a small shadow of its own, and the native glass is clipped to the sheet.
+- Borderless windows have a thin, unreliable resize area. The window has an 8px invisible margin and resizes from there and the outer 10px of the sheet.
+- A transparent window passes clicks through empty pixels unless `ignoresMouseEvents` is set explicitly.
 
 ## Surfaces on glass
 

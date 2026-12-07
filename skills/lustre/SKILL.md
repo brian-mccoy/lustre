@@ -43,6 +43,7 @@ If the registry URL returns 404, tell the user the registry is not published. Do
 |---|---|---|
 | `lustre-theme` | Tokens as CSS variables, light and dark, mapped onto shadcn's names | |
 | `lustre-glass` | `src/styles/lustre.css` | theme |
+| `tauri-window` | Native glass window for macOS: `lustre_window.rs`, `lustre-window.ts`, `lustre-window.css` | glass stylesheet |
 | `icon` | `Icon`, `IconTile`, icon names, `src/styles/lustre-icons.css` | glass stylesheet |
 | `glass` | `Glass`, `GlassChip`, `GlassWell`, `GlassCode`, `GlassDivider` | glass stylesheet |
 | `list-row` | `List`, `ListLabel`, `ListRow`, `ListRowMeta` | glass stylesheet |
@@ -53,6 +54,64 @@ If the registry URL returns 404, tell the user the registry is not published. Do
 `lustre-icons.css` only arrives with `icon`. If you install without it (for example `glass` alone), leave out that import.
 
 The theme overwrites shadcn's colour variables, so stock shadcn components take on the look. `--primary` is Lustre's blue; shadcn's `--accent` is the hover fill.
+
+## Glass windows in Tauri
+
+Use this whenever the window itself is the glass (note, launcher, popover over the desktop). Do not hand-roll transparency, dragging or resizing.
+
+```sh
+npx shadcn@latest add @lustre/glass @lustre/tauri-window
+```
+
+This writes `src-tauri/src/lustre_window.rs`, `src/lib/lustre-window.ts` and `src/styles/lustre-window.css`. macOS 26 or later only. Then:
+
+1. `src-tauri/Cargo.toml`:
+   ```toml
+   [dependencies]
+   tauri = { version = "2", features = ["macos-private-api"] }
+
+   [target.'cfg(target_os = "macos")'.dependencies]
+   block2 = "0.6"
+   objc2 = "0.6"
+   objc2-app-kit = "0.3"
+   objc2-foundation = "0.3"
+   objc2-quartz-core = "0.3"
+   ```
+2. `src-tauri/tauri.conf.json`: `app.macOSPrivateApi: true` and `bundle.macOS.minimumSystemVersion: "26.0"`. Remove from `app.windows` any window that should be glass; build it in Rust.
+3. Rust:
+   ```rust
+   #[cfg(target_os = "macos")]
+   mod lustre_window;
+
+   // Once, in .setup():
+   lustre_window::install();
+
+   // For each window:
+   let builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
+       .inner_size(360.0, 360.0)
+       .min_inner_size(240.0, 240.0);
+   let window = lustre_window::configure(builder).build()?;
+   lustre_window::apply(&window)?;
+   ```
+4. Main CSS, after `lustre.css`:
+   ```css
+   @import "./styles/lustre-window.css";
+   ```
+5. The page, once:
+   ```ts
+   import { dragAnywhere } from "@/lib/lustre-window"
+   dragAnywhere(document)
+   ```
+6. Render a single `<Glass>` as the direct child of `#root`.
+
+Things to know:
+
+- The window is 16px larger than the sheet in each direction (an 8px invisible margin each side). Clicks in the margin belong to the window.
+- `install()` applies to every resizable window in the app, so make every resizable window a Lustre window.
+- A press outside a button, link, label or form field is swallowed so it can drag. For a `contenteditable` editor, pass `dragAnywhere(document, { click })` and place the caret yourself. Option-drag selects text.
+- Resize cursors may not show while the window is unfocused.
+- The shadow is limited to what fits in the margin.
+- All three files are foundation: don't edit them. The radius and margin must agree across them.
 
 ## Use it
 
@@ -106,11 +165,11 @@ Use variables instead of literal values.
 - Never put `backdrop-filter`, `filter` or `opacity` below 1 on a `Glass` or any ancestor. Both glass layers must see what is behind the sheet. This includes fade-in animations on a wrapper.
 - `Glass` uses its `::before` and `::after` and puts `position: relative; z-index: 1` on direct children. Don't reuse those pseudo-elements, and wrap any child that must be absolutely positioned.
 - Keep the `-webkit-backdrop-filter` lines: Tauri on macOS renders with WebKit.
-- CSS glass only blurs web content. Blurring the desktop behind a transparent Tauri window is a native window effect configured in Tauri.
+- CSS glass only blurs web content. Over the desktop it shows stale colours; use `tauri-window`.
 
 ## Updating an app
 
-- Foundation (theme variables, `lustre.css`, `lustre-icons.css`): never edit in the app. Update with `npx shadcn@latest add @lustre/lustre-glass @lustre/icon --overwrite`.
+- Foundation (theme variables, `lustre.css`, `lustre-icons.css`, the `tauri-window` files): never edit in the app. Update with `npx shadcn@latest add @lustre/lustre-glass @lustre/icon --overwrite` (add `@lustre/tauri-window` if installed).
 - Components (`components/ui`, the launcher): edit freely. `--overwrite` replaces local edits, so check the diff first.
 
 A change that belongs in the foundation, or a missing icon, is made in the Lustre repo, not in the app.

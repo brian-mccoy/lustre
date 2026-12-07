@@ -23,6 +23,7 @@ Before finishing any change, check the skill against it. Also update `DESIGN.md`
 | `scripts/build-icons.mjs` | Generates icon CSS and types | yes |
 | `registry/lustre/styles/lustre.css` | The material and surface classes (`lu-*`) | yes |
 | `registry/lustre/ui`, `blocks` | Components | yes |
+| `registry/lustre/tauri`, `lib/lustre-window.ts`, `styles/lustre-window.css` | The `tauri-window` item; radius and margin must agree across the three | yes |
 | `registry/lustre/icons` | SVGs; file name = semantic name | yes |
 | `registry/lustre/styles/lustre-icons.css`, `lib/icon-names.ts` | Generated | no |
 | `registry.json` | Generated, committed | no |

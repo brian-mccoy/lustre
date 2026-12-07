@@ -140,6 +140,32 @@
       ]
     },
     {
+      "name": "tauri-window",
+      "type": "registry:item",
+      "title": "Tauri window",
+      "description": "A macOS Tauri window that is one glass sheet: native Liquid Glass, drag anywhere to move, border to resize.",
+      "docs": "More setup is needed (Cargo dependencies, tauri.conf.json, a few calls): see https://github.com/brian-mccoy/lustre#glass-windows-in-tauri",
+      "registryDependencies": [
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lustre/tauri/lustre_window.rs",
+          "type": "registry:file",
+          "target": "~/src-tauri/src/lustre_window.rs"
+        },
+        {
+          "path": "registry/lustre/lib/lustre-window.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/lustre/styles/lustre-window.css",
+          "type": "registry:file",
+          "target": "src/styles/lustre-window.css"
+        }
+      ]
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
