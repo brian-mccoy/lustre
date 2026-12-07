@@ -4,6 +4,16 @@ A glass design system for Tauri apps, distributed as a [shadcn](https://ui.shadc
 
 Lustre is a thick, refracting glass material (a lightly blurred bevel band around a frosted core) with the tokens, system type, surfaces and icons that sit on it.
 
+## Agent skill
+
+Install the Lustre skill globally so coding agents know how to add and use it in any repo:
+
+```sh
+npx skills add git@github.com:brian-mccoy/lustre.git --skill lustre -g
+```
+
+Update it later with `npx skills update -g`.
+
 ## What is in the registry
 
 | Item | Type | What you get |
