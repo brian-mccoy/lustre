@@ -1,0 +1,15 @@
+{
+  "name": "lustre",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lustre: a glass design system for Tauri apps, distributed as a shadcn registry.",
+  "type": "module",
+  "scripts": {
+    "icons:build": "node scripts/build-icons.mjs",
+    "tokens:build": "python3 scripts/build-registry.py tokens.json registry.json https://YOUR-USERNAME.github.io/lustre",
+    "registry:build": "npm run icons:build && npm run tokens:build && shadcn build"
+  },
+  "devDependencies": {
+    "shadcn": "latest"
+  }
+}
