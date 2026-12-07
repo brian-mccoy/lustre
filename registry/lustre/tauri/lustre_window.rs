@@ -15,7 +15,8 @@ use block2::RcBlock;
 use objc2::{rc::Retained, MainThreadMarker};
 use objc2_app_kit::{
     NSAutoresizingMaskOptions, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType,
-    NSGlassEffectView, NSView, NSWindow, NSWindowOrderingMode, NSWindowStyleMask,
+    NSGlassEffectView, NSGlassEffectViewStyle, NSView, NSWindow, NSWindowOrderingMode,
+    NSWindowStyleMask,
 };
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use std::{cell::RefCell, ptr::NonNull};
@@ -73,6 +74,7 @@ pub fn apply<R: Runtime>(window: &WebviewWindow<R>) -> tauri::Result<()> {
     glass.setFrame(NSRect::new(NSPoint::new(0.0, 0.0), size));
     glass.setAutoresizingMask(fill);
     glass.setCornerRadius(CORNER_RADIUS);
+    glass.setStyle(NSGlassEffectViewStyle::Clear);
     clip.addSubview(&glass);
     content.addSubview_positioned_relativeTo(&clip, NSWindowOrderingMode::Below, None);
 

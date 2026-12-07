@@ -18,6 +18,27 @@ body { -webkit-user-select: none; cursor: default; }
   backdrop-filter: none;
 }
 
+/* The native glass is the clear style, so the bevel shows what is behind. It
+   hardly blurs, so the core is more opaque to keep text readable. The light
+   bevel is shaded a little, or it vanishes over a white window. */
+:root:not(.dark) {
+  --glass-bevel-fill: rgba(0, 0, 0, 0.04);
+  --glass-tint-top: rgba(255, 255, 255, 0.9);
+  --glass-tint-bottom: rgba(255, 255, 255, 0.86);
+  --glass-core-border: rgba(0, 0, 0, 0.08);
+}
+:root.dark {
+  --glass-tint-top: rgba(12, 14, 20, 0.84);
+  --glass-tint-bottom: rgba(12, 14, 20, 0.88);
+  --glass-core-border: rgba(255, 255, 255, 0.1);
+}
+/* An inner edge that still shows over light backgrounds. Repeats the core
+   highlight, which box-shadow would otherwise replace; listed second so it does
+   not paint over the top of the edge. */
+.lu-glass::after {
+  box-shadow: inset 0 0 0 1px var(--glass-core-border), inset 0 1px 0 var(--glass-core-rim);
+}
+
 [data-resize="ew"], [data-resize="ew"] * { cursor: ew-resize !important; }
 [data-resize="ns"], [data-resize="ns"] * { cursor: ns-resize !important; }
 [data-resize="nwse"], [data-resize="nwse"] * { cursor: nwse-resize !important; }

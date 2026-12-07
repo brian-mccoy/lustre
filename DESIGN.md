@@ -23,7 +23,10 @@ Consequences:
 
 ## Glass windows
 
-A window over the desktop cannot use the CSS blur: WebKit samples the desktop only incidentally and keeps stale colours. `tauri-window` therefore puts an `NSGlassEffectView` under the page, turns both backdrop filters off, and keeps Lustre's tints and rims on top.
+A window over the desktop cannot use the CSS blur: WebKit samples the desktop only incidentally and keeps stale colours. `tauri-window` therefore puts a clear-style `NSGlassEffectView` under the page, turns both backdrop filters off, and keeps Lustre's tints and rims on top.
+
+- Clear glass shows what is behind in the bevel but hardly blurs, so a window's core tints are more opaque than the in-page ones.
+- White highlights vanish over a white window: the light bevel gets a faint dark fill, and the core a 1px edge (`--glass-core-border`).
 
 - The system window shadow outlines whatever the window draws, so it is off. The sheet draws a small shadow of its own, and the native glass is clipped to the sheet.
 - Borderless windows have a thin, unreliable resize area. The window has an 8px invisible margin and resizes from there and the outer 10px of the sheet.

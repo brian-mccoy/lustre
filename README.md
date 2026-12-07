@@ -118,6 +118,7 @@ Things to know:
 - A press outside a button, link, label or form field is swallowed so it can drag. For a `contenteditable` editor, pass `dragAnywhere(document, { click })` and place the caret yourself. Option-drag selects text.
 - Resize cursors may not show while the window is unfocused.
 - The shadow is limited to what fits in the margin.
+- The window's bevel is clear Liquid Glass. To tune it, override `--glass-bevel-fill`, `--glass-tint-top`, `--glass-tint-bottom` or `--glass-core-border` with `:root:not(.dark)` and `:root.dark` selectors.
 - All three files are foundation: don't edit them. The radius and margin must agree across them.
 
 ## Updating an app
