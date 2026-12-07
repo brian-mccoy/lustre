@@ -148,7 +148,7 @@ items = [
         "name": "list-row",
         "type": "registry:ui",
         "title": "List row",
-        "description": "A 40px launcher or menu row with a selected state.",
+        "description": "A launcher or menu row, one or two lines, with a selected state and an optional trailing action.",
         "registryDependencies": ["utils", url("lustre-glass")],
         "files": [{"path": f"{ui}/list-row.tsx", "type": "registry:ui"}],
     },
@@ -159,6 +159,14 @@ items = [
         "description": "The 56px search field at the top of a launcher.",
         "registryDependencies": ["utils", url("lustre-glass"), url("icon")],
         "files": [{"path": f"{ui}/search-field.tsx", "type": "registry:ui"}],
+    },
+    {
+        "name": "field",
+        "type": "registry:ui",
+        "title": "Field",
+        "description": "A labelled form field: a recessed input that brightens on focus.",
+        "registryDependencies": ["utils", url("lustre-glass")],
+        "files": [{"path": f"{ui}/field.tsx", "type": "registry:ui"}],
     },
     {
         "name": "key-hint",

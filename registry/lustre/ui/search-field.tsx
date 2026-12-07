@@ -10,7 +10,9 @@ type SearchFieldProps = Omit<React.ComponentProps<"input">, "type"> & {
 
 /**
  * The 56px search field at the top of a launcher. It has no box of its own:
- * the glass is its background. Follow it with a GlassDivider when a list sits below.
+ * the glass is its background, and the caret is its only focus indicator.
+ * Its icon lines up with the content of the rows in a List below it.
+ * Follow it with a GlassDivider when a list sits below.
  */
 function SearchField({ label, placeholder, className, ...props }: SearchFieldProps) {
   return (

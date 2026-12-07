@@ -30,7 +30,10 @@ type LauncherProps = {
   onOpen?: (item: LauncherItem) => void
 }
 
-/** A Raycast-style launcher: search field, suggested list, footer with key hints. */
+/**
+ * A Raycast-style launcher: search field, suggested list, footer with key hints.
+ * Keyboard focus stays in the search field; the arrow keys move the selection.
+ */
 function Launcher({ items = sampleItems, appName = "Launcher", onOpen }: LauncherProps) {
   const [query, setQuery] = React.useState("")
   const [selected, setSelected] = React.useState(0)
@@ -71,6 +74,9 @@ function Launcher({ items = sampleItems, appName = "Launcher", onOpen }: Launche
           <ListRow
             key={item.id}
             selected={index === active}
+            tabIndex={-1}
+            // Keep focus in the search field when a row is clicked.
+            onMouseDown={(event) => event.preventDefault()}
             onMouseEnter={() => setSelected(index)}
             onClick={() => onOpen?.(item)}
           >

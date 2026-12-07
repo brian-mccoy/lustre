@@ -23,12 +23,13 @@ ln -sfn "$PWD/skills/lustre" ~/.agents/skills/lustre
 | Item | Type | What you get |
 |---|---|---|
 | `lustre-theme` | theme | Every Lustre token as a CSS variable, light and dark, plus shadcn's own variables mapped onto them |
-| `lustre-glass` | stylesheet | `src/styles/lustre.css`: the glass sheet, glass border, chip, well, divider, rows, search field, key hints |
+| `lustre-glass` | stylesheet | `src/styles/lustre.css`: the glass sheet, glass border, chip, well, divider, rows, search field, form field, key hints |
 | `tauri-window` | Tauri window | Native glass window: `lustre_window.rs`, `lustre-window.ts`, `lustre-window.css` |
 | `icon` | component | `<Icon name="search" />`, `<IconTile />`, and `src/styles/lustre-icons.css` |
 | `glass` | component | `<Glass>`, `<GlassChip>`, `<GlassWell>`, `<GlassCode>`, `<GlassDivider>` |
-| `list-row` | component | `<List>`, `<ListLabel>`, `<ListRow selected>`, `<ListRowMeta>` |
+| `list-row` | component | `<List>`, `<ListLabel>`, `<ListRow selected description action>`, `<ListRowMeta>`, `<ListRowAction aria-label>` |
 | `search-field` | component | `<SearchField>` |
+| `field` | component | `<Field>`, `<FieldLabel>`, `<FieldInput>` |
 | `key-hint` | component | `<KeyHint label="Open" keys={["↵"]} />` |
 | `launcher` | block | A working launcher assembled from the above |
 

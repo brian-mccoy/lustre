@@ -121,60 +121,152 @@
     font: 500 11px/14px var(--lu-font-sans);
     color: var(--fg-muted);
   }
+  /* A row is a wrapper that carries the fill. Its main button fills it; an
+     action button sits on top of the trailing end. Focus and selection change
+     the fill or draw an inner hairline: nothing outside the row's shape. */
   .lu-row {
+    position: relative;
+    display: flex;
+    border-radius: var(--radius-row);
+    color: var(--fg);
+  }
+  .lu-row:hover { background: var(--row-hover); }
+  .lu-row[data-selected] { background: var(--row-selected); }
+  .lu-row-main {
+    flex: 1;
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    width: 100%;
+    min-width: 0;
     min-height: 40px;
     box-sizing: border-box;
     padding: 0 var(--space-3);
     border: 0;
-    border-radius: var(--radius-row);
+    border-radius: inherit;
+    outline: none;
     background: transparent;
-    color: var(--fg);
+    color: inherit;
     font: 500 13px/18px var(--lu-font-sans);
     text-align: left;
     cursor: default;
   }
-  .lu-row:hover { background: var(--chip-hover); }
-  .lu-row[aria-current="true"] {
-    background: var(--chip);
-    box-shadow: inset 0 1px 0 var(--chip-rim), var(--chip-lift);
-    font-weight: 600;
+  .lu-row[data-action] .lu-row-main { padding-right: 44px; }
+  .lu-row[data-lines="2"] .lu-row-main { min-height: 52px; }
+  .lu-row-main:focus-visible,
+  .lu-row-action:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--ring);
   }
-  .lu-row:focus-visible,
-  .lu-search input:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+  .lu-row-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .lu-row-title,
+  .lu-row-preview {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .lu-row-title { font-weight: 600; }
+  .lu-row-preview {
+    font: 400 11px/14px var(--lu-font-sans);
+    color: var(--fg-muted);
   }
   .lu-row-meta {
+    flex: none;
     margin-left: auto;
     font: 500 11px/14px var(--lu-font-sans);
     color: var(--fg-muted);
   }
+  .lu-row-action {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-tile);
+    outline: none;
+    background: transparent;
+    color: var(--fg-muted);
+    opacity: 0;
+    cursor: default;
+  }
+  .lu-row-action .lu-icon { font-size: 14px; }
+  .lu-row:hover .lu-row-action,
+  .lu-row:focus-within .lu-row-action,
+  .lu-row[data-selected] .lu-row-action {
+    opacity: 1;
+  }
+  .lu-row-action:hover {
+    background: var(--row-hover);
+    color: var(--fg);
+  }
+  .lu-row-action:focus-visible { color: var(--fg); }
 
-  /* Search field */
+  /* Search field. The caret is its only focus indicator. Its icon starts
+     where row content starts: list padding plus row padding. */
   .lu-search {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     height: 56px;
-    padding: 0 var(--space-5);
+    padding: 0 var(--space-5) 0 calc(var(--space-2) + var(--space-3));
     color: var(--fg);
   }
+  .lu-search .lu-icon { color: var(--fg-muted); }
+  .lu-search:focus-within .lu-icon { color: var(--fg); }
   .lu-search input {
     flex: 1;
     min-width: 0;
     height: 44px;
     border: 0;
     border-radius: var(--radius-chip);
+    outline: none;
     background: transparent;
     color: var(--fg);
+    caret-color: var(--ring);
     font: 400 17px/22px var(--lu-font-sans);
     letter-spacing: -0.01em;
   }
   .lu-search input::placeholder { color: var(--fg-muted); }
+
+  /* Form field: a recessed fill that brightens on focus, with an inner hairline. */
+  .lu-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lu-field-label {
+    font: 600 12px/16px var(--lu-font-sans);
+    color: var(--fg-muted);
+  }
+  .lu-field-input {
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-row);
+    outline: none;
+    background: var(--field);
+    box-shadow: inset 0 0 0 1px var(--field-rim);
+    color: var(--fg);
+    caret-color: var(--ring);
+    font: 400 14px/20px var(--lu-font-sans);
+  }
+  .lu-field-input::placeholder { color: var(--fg-muted); }
+  .lu-field-input:focus {
+    background: var(--field-focus);
+    box-shadow: inset 0 0 0 1px var(--ring);
+  }
 
   /* Key hints */
   .lu-hint {

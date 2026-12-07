@@ -1,6 +1,6 @@
 ---
 name: lustre
-description: Install and use Lustre, a glass design system for Tauri apps distributed as a shadcn registry (React, TypeScript, Tailwind v4). Use when asked to add Lustre to a repo, build or restyle UI with Lustre or its glass material (launcher, glass window, panel, list rows, search field, key hints, icons), update an app's Lustre files, or when a project has an `@lustre` registry in components.json or imports lustre.css.
+description: Install and use Lustre, a glass design system for Tauri apps distributed as a shadcn registry (React, TypeScript, Tailwind v4). Use when asked to add Lustre to a repo, build or restyle UI with Lustre or its glass material (launcher, glass window, panel, list rows, search field, form fields, key hints, icons), update an app's Lustre files, or when a project has an `@lustre` registry in components.json or imports lustre.css.
 ---
 
 # Lustre
@@ -11,7 +11,8 @@ Source: `github.com/brian-mccoy/lustre`. Registry: `https://brian-mccoy.github.i
 
 ## Design philosophy
 
-- **One material.** Every window, popover and panel is the same glass sheet. Hierarchy inside it comes from two surfaces: **chip** (raised: selected or pressable) and **well** (recessed: code, set-in content).
+- **One material.** Every window, popover and panel is the same glass sheet. Hierarchy inside it comes from surfaces: **chip** (raised: key caps), **well** (recessed: code, set-in content), flat **row fills** (hover, selected) and the recessed **field**.
+- **Focus and selection change the surface.** They never add a frame outside the element's own shape: no outlines with offsets, no drop shadows on rows. A selected row gets a flat fill; keyboard focus is a 1px inner hairline in `--ring`; a focused search field shows only its caret.
 - **Glass needs something behind it.** The effect is refraction of what is underneath. On a flat opaque page it looks like a plain card.
 - **Native feel.** System fonts (SF on macOS), compact desktop sizes (13px rows, 40px row height), keyboard first with visible key hints, default cursor on rows.
 - **Legible on glass.** Text is `--fg` or `--fg-muted`. Colour is for focus, checked state, links and icon tiles.
@@ -46,8 +47,9 @@ If the registry URL returns 404, tell the user the registry is not published. Do
 | `tauri-window` | Native glass window for macOS: `lustre_window.rs`, `lustre-window.ts`, `lustre-window.css` | glass stylesheet |
 | `icon` | `Icon`, `IconTile`, icon names, `src/styles/lustre-icons.css` | glass stylesheet |
 | `glass` | `Glass`, `GlassChip`, `GlassWell`, `GlassCode`, `GlassDivider` | glass stylesheet |
-| `list-row` | `List`, `ListLabel`, `ListRow`, `ListRowMeta` | glass stylesheet |
+| `list-row` | `List`, `ListLabel`, `ListRow`, `ListRowMeta`, `ListRowAction` | glass stylesheet |
 | `search-field` | `SearchField` | glass stylesheet, `icon` |
+| `field` | `Field`, `FieldLabel`, `FieldInput` | glass stylesheet |
 | `key-hint` | `KeyHint` | glass stylesheet |
 | `launcher` | `Launcher` block | `glass`, `icon`, `list-row`, `search-field`, `key-hint` |
 
@@ -118,9 +120,10 @@ Things to know:
 
 ```tsx
 import { Glass, GlassDivider } from "@/components/ui/glass"
-import { IconTile } from "@/components/ui/icon"
+import { Field, FieldInput, FieldLabel } from "@/components/ui/field"
+import { Icon, IconTile } from "@/components/ui/icon"
 import { KeyHint } from "@/components/ui/key-hint"
-import { List, ListLabel, ListRow, ListRowMeta } from "@/components/ui/list-row"
+import { List, ListLabel, ListRow, ListRowAction, ListRowMeta } from "@/components/ui/list-row"
 import { SearchField } from "@/components/ui/search-field"
 
 <Glass className="w-[580px]">
@@ -133,19 +136,39 @@ import { SearchField } from "@/components/ui/search-field"
       Terminal
       <ListRowMeta>Application</ListRowMeta>
     </ListRow>
+    <ListRow
+      description="Oat milk, eggs, coffee filters"
+      action={
+        <ListRowAction aria-label="Delete note" onClick={remove}>
+          <Icon name="delete" />
+        </ListRowAction>
+      }
+      onClick={open}
+    >
+      Grocery list
+    </ListRow>
   </List>
   <GlassDivider />
   <div className="flex h-10 items-center justify-end px-4">
     <KeyHint label="Open" keys={["↵"]} />
   </div>
 </Glass>
+
+<Field>
+  <FieldLabel>Note title</FieldLabel>
+  <FieldInput defaultValue="Grocery list" />
+</Field>
 ```
 
-- `Launcher` props: `items` (`{ id, name, kind, icon, tone? }`; sample data if omitted), `appName`, `onOpen(item)`. It filters by name and handles arrows and Enter.
+- `Launcher` props: `items` (`{ id, name, kind, icon, tone? }`; sample data if omitted), `appName`, `onOpen(item)`. It filters by name and handles arrows and Enter. Focus stays in the search field: rows get `tabIndex={-1}` and the arrows move `selected`. Use the same pattern for any list driven from a search field.
 - `Icon`: `name`, `size` = `sm` 14px, `md` 16px (default), `lg` 20px. Decorative (`aria-hidden`), so label the button around it.
 - Icon names: `add browser calendar check close delete folder forward lock menu messages music note search settings terminal`.
 - `IconTile` tones: `blue` (default), `violet`, `green`, `orange`, `pink`, `ink`.
-- `ListRow` is a `button`; only one row in a list is `selected`. `ListRow` does no keyboard navigation of its own.
+- `ListRow` renders a wrapper `div` (`.lu-row`, carries the fill) around a `button` that fills it (`.lu-row-main`). `className` goes to the wrapper; every other prop (`onClick`, `tabIndex`, `ref`, …) goes to the button. Props: `selected` (flat fill, `aria-current="true"` on the button; only one row in a list), `description` (a preview line: the row becomes two lines, 52px, children become the title at weight 600, both lines truncate), `action` (a `ListRowAction`). `ListRow` does no keyboard navigation of its own.
+- One-line rows (40px) take free content: `IconTile`, name, `ListRowMeta`. With `description`, pass only the title as children.
+- `ListRowAction` is an icon `button` for the `action` slot; `aria-label` is required. It sits on top of the row's trailing end (buttons cannot nest), hidden until the row is hovered, selected or has focus inside. Its icon is drawn at 14px.
+- `Field` wraps a `FieldLabel` (a real `<label>`) and a `FieldInput` (36px) and ties them with a generated id. To set the id, pass `id` to `Field`, not to the input. `FieldInput` takes normal input props.
+- `SearchField` shows no focus ring: the caret (in `--ring`) is the indicator and the icon goes from `--fg-muted` to `--fg`. Its icon lines up with row content in a `List` below it.
 - `GlassWell` is a `pre`, `GlassCode` is inline `code`, `GlassChip` is a `div`.
 - `lu-border` adds the glass border to any element.
 
@@ -154,11 +177,18 @@ import { SearchField } from "@/components/ui/search-field"
 Use variables instead of literal values.
 
 - Text and colour: `--fg`, `--fg-muted`, `--ground` (opaque page), `--divider`, `--primary`, `--ring`. Also Tailwind utilities, e.g. `text-fg-muted`, `bg-chip`.
-- Surfaces: `--chip`, `--chip-hover`, `--well`.
+- Surfaces: `--chip` (key caps), `--well`, `--row-hover`, `--row-selected`, `--field`, `--field-rim`, `--field-focus`. `--chip-hover` is the hover fill of stock shadcn controls.
 - Spacing: `--space-1` to `--space-5` = 4, 8, 12, 16, 24px.
 - Radius: `--radius-sheet` 28, `--radius-core` 22, `--radius-row` 10, `--radius-tile` 7, `--radius-chip` 6 (px).
 - Fonts: `--lu-font-sans`, `--lu-font-mono`.
 - Type scale (px size/line, weight; no variables): title 24/29 700, search 17/22 400, body 14/20 400, row 13/18 500, label 12/16 600, caption 11/14 500, code 13/18 mono.
+
+### Focus and selection in your own components
+
+- Never use an outline with an offset, a ring outside the element, or a drop shadow to show focus or selection.
+- Keyboard focus: `outline: none` plus `box-shadow: inset 0 0 0 1px var(--ring)` on `:focus-visible`.
+- Selection and hover: a flat fill (`--row-selected`, `--row-hover`), no rim or shadow, no weight change.
+- Text inputs: `caret-color: var(--ring)`.
 
 ## Rules for the glass
 

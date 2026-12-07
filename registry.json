@@ -45,6 +45,11 @@
           "chip": "rgba(255,255,255,0.55)",
           "chip-rim": "rgba(255,255,255,0.9)",
           "chip-hover": "rgba(0,0,0,0.05)",
+          "row-hover": "rgba(0,0,0,0.04)",
+          "row-selected": "rgba(0,0,0,0.07)",
+          "field": "rgba(0,0,0,0.06)",
+          "field-rim": "rgba(0,0,0,0.06)",
+          "field-focus": "rgba(255,255,255,0.62)",
           "well": "rgba(0,0,0,0.08)",
           "well-rim": "rgba(0,0,0,0.05)",
           "spectrum-blue": "#2f6bff",
@@ -113,6 +118,11 @@
           "chip": "rgba(255,255,255,0.1)",
           "chip-rim": "rgba(255,255,255,0.22)",
           "chip-hover": "rgba(255,255,255,0.06)",
+          "row-hover": "rgba(255,255,255,0.06)",
+          "row-selected": "rgba(255,255,255,0.11)",
+          "field": "rgba(255,255,255,0.08)",
+          "field-rim": "rgba(255,255,255,0.10)",
+          "field-focus": "rgba(255,255,255,0.15)",
           "well": "rgba(255,255,255,0.1)",
           "well-rim": "rgba(255,255,255,0.14)",
           "glass-lift": "0 28px 60px -14px rgba(0,0,0,0.78), 0 6px 16px rgba(0,0,0,0.42)",
@@ -210,7 +220,7 @@
       "name": "list-row",
       "type": "registry:ui",
       "title": "List row",
-      "description": "A 40px launcher or menu row with a selected state.",
+      "description": "A launcher or menu row, one or two lines, with a selected state and an optional trailing action.",
       "registryDependencies": [
         "utils",
         "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
@@ -235,6 +245,22 @@
       "files": [
         {
           "path": "registry/lustre/ui/search-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A labelled form field: a recessed input that brightens on focus.",
+      "registryDependencies": [
+        "utils",
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lustre/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
