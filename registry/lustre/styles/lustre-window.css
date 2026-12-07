@@ -23,13 +23,13 @@ body { -webkit-user-select: none; cursor: default; }
    bevel is shaded a little, or it vanishes over a white window. */
 :root:not(.dark) {
   --glass-bevel-fill: rgba(0, 0, 0, 0.04);
-  --glass-tint-top: rgba(255, 255, 255, 0.9);
-  --glass-tint-bottom: rgba(255, 255, 255, 0.86);
+  --glass-tint-top: rgba(255, 255, 255, 0.96);
+  --glass-tint-bottom: rgba(255, 255, 255, 0.94);
   --glass-core-border: rgba(0, 0, 0, 0.08);
 }
 :root.dark {
-  --glass-tint-top: rgba(12, 14, 20, 0.84);
-  --glass-tint-bottom: rgba(12, 14, 20, 0.88);
+  --glass-tint-top: rgba(12, 14, 20, 0.92);
+  --glass-tint-bottom: rgba(12, 14, 20, 0.94);
   --glass-core-border: rgba(255, 255, 255, 0.1);
 }
 /* An inner edge that still shows over light backgrounds. Repeats the core
