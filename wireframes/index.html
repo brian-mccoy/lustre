@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lustre wireframes</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:where(.dark, .dark *));
+@layer components {
+  .wf-panel { @apply rounded-[28px] border-2 border-neutral-400 bg-white/80 text-neutral-900 dark:border-neutral-500 dark:bg-neutral-900/80 dark:text-neutral-100; }
+  .wf-ph { @apply rounded-lg bg-neutral-300 dark:bg-neutral-700; }
+  .wf-well { @apply rounded-2xl bg-neutral-200/70 ring-1 ring-neutral-300 dark:bg-neutral-800 dark:ring-neutral-700; }
+  .wf-muted { @apply text-neutral-600 dark:text-neutral-400; }
+  .wf-input { @apply h-12 w-full rounded-2xl bg-neutral-200/70 px-4 text-lg ring-1 ring-neutral-300 outline-none placeholder:text-neutral-500 focus:bg-white focus:ring-2 focus:ring-blue-500 dark:bg-neutral-800 dark:ring-neutral-700 dark:focus:bg-neutral-700 dark:focus:ring-blue-400; }
+  .wf-btn { @apply h-10 rounded-xl bg-neutral-200 px-4 text-base font-medium ring-1 ring-neutral-300 hover:bg-neutral-300 focus-visible:ring-2 focus-visible:ring-blue-500 outline-none dark:bg-neutral-800 dark:ring-neutral-700 dark:hover:bg-neutral-700; }
+  .wf-kbd { @apply inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-neutral-200 px-2 text-sm ring-1 ring-neutral-300 dark:bg-neutral-700 dark:ring-neutral-600; }
+  .wf-divider { @apply h-px bg-neutral-300 dark:bg-neutral-700; }
+  .wf-note { @apply text-sm text-neutral-500 dark:text-neutral-400; }
+  .wf-switch { @apply relative h-8 w-14 shrink-0 cursor-pointer appearance-none rounded-full bg-neutral-400 transition-colors checked:bg-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 outline-none after:absolute after:left-1 after:top-1 after:size-6 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-6 dark:bg-neutral-600; }
+  .wf-nav { @apply flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-lg font-medium outline-none hover:bg-neutral-200/70 focus-visible:ring-2 focus-visible:ring-blue-500 aria-[current=page]:bg-neutral-300/70 dark:hover:bg-neutral-800 dark:aria-[current=page]:bg-neutral-700; }
+  .wf-tab { @apply flex h-11 items-center gap-2 rounded-xl px-4 text-base font-medium outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-[current=page]:bg-white aria-[current=page]:shadow dark:aria-[current=page]:bg-neutral-600; }
+}
+</style>
+</head>
+<body class="min-h-screen bg-neutral-100 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100"
+      style="font-family: Inter, system-ui, sans-serif">
+
+<!-- Top bar -->
+<header class="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-neutral-300 bg-neutral-100/90 px-4 py-3 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/90">
+  <h1 class="mr-2 text-base font-bold tracking-tight">Lustre <span class="wf-muted font-normal">wireframes</span></h1>
+  <nav id="screen-nav" aria-label="Screens" class="flex flex-wrap gap-1"></nav>
+  <div class="ml-auto flex items-center gap-2">
+    <button id="toggle-bg" class="wf-btn h-9 text-sm" aria-pressed="false">Show backdrop</button>
+    <button id="toggle-theme" class="wf-btn h-9 text-sm" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<!-- Stage -->
+<main id="stage" class="relative mx-auto flex min-h-[calc(100vh-61px)] max-w-[1440px] items-center justify-center overflow-hidden p-6">
+  <!-- backdrop shapes (what the glass sits on) -->
+  <div id="backdrop" aria-hidden="true" class="pointer-events-none absolute inset-0 hidden">
+    <div class="absolute left-[8%] top-[6%] size-80 rounded-full bg-blue-500/60"></div>
+    <div class="absolute left-[48%] top-[10%] h-24 w-[40%] -rotate-[18deg] rounded-full bg-pink-500/60"></div>
+    <div class="absolute bottom-[8%] right-[6%] size-64 rounded-full bg-orange-400/60"></div>
+    <div class="absolute bottom-[10%] left-[6%] size-52 rounded-full border-[24px] border-teal-500/60"></div>
+    <div class="absolute bottom-[6%] left-[42%] size-40 rounded-full bg-violet-500/60"></div>
+  </div>
+
+  <!-- 1. Glass material -->
+  <section data-screen="material" data-title="Glass material" class="screen relative hidden w-full max-w-3xl">
+    <div class="wf-panel relative h-[420px] p-3">
+      <div class="absolute -top-7 left-4 wf-note">1 · Bevel band (outer rim)</div>
+      <div class="relative h-full rounded-[20px] border-2 border-dashed border-neutral-400 p-8 dark:border-neutral-500">
+        <div class="absolute -top-6 left-6 wf-note bg-neutral-100 px-1 dark:bg-neutral-950">2 · Frosted core</div>
+        <div class="flex h-full flex-col justify-between">
+          <div class="flex gap-6 wf-note">
+            <span>↖ 3 · Rim light</span><span>4 · Sheen ↗</span>
+          </div>
+          <div>
+            <p class="text-2xl font-semibold tracking-tight">Lustre</p>
+            <p class="wf-muted">Bevel band · frosted core · rim light · sheen · lift</p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -bottom-7 right-6 wf-note">5 · Lift (drop shadow) ↓</div>
+    </div>
+    <fieldset class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <legend class="sr-only">Material tweaks</legend>
+      <label class="flex flex-col gap-1 text-sm font-medium">Blur <input id="tw-blur" type="range" min="0" max="60" value="26" class="accent-blue-600"></label>
+      <label class="flex flex-col gap-1 text-sm font-medium">Tint <input id="tw-tint" type="range" min="0" max="90" value="16" class="accent-blue-600"></label>
+      <label class="flex flex-col gap-1 text-sm font-medium">Bevel <input id="tw-bevel" type="range" min="0" max="24" value="10" class="accent-blue-600"></label>
+      <label class="flex flex-col gap-1 text-sm font-medium">Radius <input id="tw-radius" type="range" min="16" max="80" value="44" class="accent-blue-600"></label>
+      <p class="wf-note self-end">Sliders apply to the panel above.</p>
+    </fieldset>
+  </section>
+
+  <!-- 2. Launcher -->
+  <section data-screen="launcher" data-title="Launcher" class="screen relative hidden w-full max-w-3xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="flex h-20 items-center gap-4 px-7">
+        <span class="wf-ph size-6 rounded-full" aria-hidden="true"></span>
+        <input id="lnch-q" type="text" aria-label="Search apps or calculate" placeholder="Search apps or calculate…" class="h-11 flex-1 bg-transparent text-2xl outline-none placeholder:text-neutral-500">
+      </div>
+      <div class="wf-divider"></div>
+      <div class="p-3">
+        <div id="lnch-label" class="flex h-8 items-center px-4 text-sm font-medium wf-muted">Suggested</div>
+        <ul id="lnch-list" role="listbox" aria-label="Results" class="flex flex-col gap-1"></ul>
+        <p id="lnch-empty" class="hidden px-4 py-8 text-center wf-muted">No matches</p>
+      </div>
+      <div class="wf-divider"></div>
+      <div class="flex h-14 items-center justify-between px-7 text-sm">
+        <div class="flex items-center gap-3 font-semibold"><span class="wf-ph size-5" aria-hidden="true"></span>Mochi Launcher</div>
+        <div class="flex items-center gap-2">Open <kbd class="wf-kbd">↵</kbd><span class="mx-2 h-5 w-px bg-neutral-400" aria-hidden="true"></span>Show in Finder <kbd class="wf-kbd">⌘</kbd><kbd class="wf-kbd">↵</kbd></div>
+      </div>
+    </div>
+    <p id="lnch-toast" class="wf-note mt-3 h-5 text-center" role="status"></p>
+  </section>
+
+  <!-- 3. Note -->
+  <section data-screen="note" data-title="Note" class="screen relative hidden w-full max-w-xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="relative flex h-14 items-center justify-between px-5">
+        <div class="flex gap-2.5">
+          <button aria-label="Close" class="size-5 rounded-full bg-red-400 outline-none focus-visible:ring-2 focus-visible:ring-blue-500"></button>
+          <button aria-label="Minimize" class="size-5 rounded-full bg-neutral-300 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-neutral-600"></button>
+          <button aria-label="Zoom" class="size-5 rounded-full bg-neutral-300 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-neutral-600"></button>
+        </div>
+        <span id="note-title-bar" class="pointer-events-none absolute inset-x-0 text-center text-base font-semibold wf-muted">Hello world</span>
+        <div class="z-10 flex">
+          <button id="note-delete" aria-label="Delete note" class="flex size-11 items-center justify-center rounded-xl outline-none hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-neutral-700"><span class="wf-ph size-5"></span></button>
+          <button aria-label="Menu" class="flex size-11 items-center justify-center rounded-xl outline-none hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-neutral-700"><span class="wf-ph size-5"></span></button>
+        </div>
+      </div>
+      <div id="note-body" class="flex flex-col gap-4 px-9 pb-9 pt-2">
+        <input id="note-title" aria-label="Title" value="Hello world" class="bg-transparent text-4xl font-bold tracking-tight outline-none">
+        <p contenteditable="true" class="text-xl outline-none" aria-label="Body">This is an example note.</p>
+        <ul class="list-disc pl-7 text-xl leading-relaxed"><li>Hello</li><li>123</li><li>Five six seven 8</li></ul>
+        <p class="text-xl"><code class="rounded-lg bg-neutral-200 px-2 py-0.5 font-mono text-lg dark:bg-neutral-700">this</code> is some code</p>
+        <pre class="rounded-2xl bg-neutral-200 p-5 font-mono text-lg dark:bg-neutral-800">here’s some more code</pre>
+        <div>
+          <label class="flex min-h-9 cursor-pointer items-center gap-3 text-xl"><input type="checkbox" class="size-5 accent-blue-600">And a checkbox</label>
+          <label class="flex min-h-9 cursor-pointer items-center gap-3 text-xl"><input type="checkbox" class="size-5 accent-blue-600">And another checkbox</label>
+        </div>
+      </div>
+      <p id="note-deleted" class="hidden p-16 text-center wf-muted">Note deleted. <button id="note-undo" class="underline">Undo</button></p>
+    </div>
+  </section>
+
+  <!-- 4. Inputs -->
+  <section data-screen="inputs" data-title="Inputs" class="screen relative hidden w-full max-w-xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="flex h-20 items-center gap-4 px-7 wf-muted"><span class="wf-ph size-6 rounded-full" aria-hidden="true"></span>
+        <input type="text" aria-label="Search notes" placeholder="Search notes…" class="h-11 flex-1 bg-transparent text-2xl outline-none placeholder:text-neutral-500 focus:text-neutral-900 dark:focus:text-neutral-100">
+      </div>
+      <div class="wf-divider"></div>
+      <div class="flex h-20 items-center gap-4 px-7"><span class="wf-ph size-6 rounded-full" aria-hidden="true"></span>
+        <input type="text" aria-label="Search notes (filled)" value="groc" class="h-11 flex-1 bg-transparent text-2xl outline-none">
+      </div>
+      <div class="wf-divider"></div>
+      <div class="flex flex-col gap-5 px-7 py-6">
+        <div class="flex flex-col gap-2"><label for="f-title" class="text-base font-semibold wf-muted">Note title</label><input id="f-title" class="wf-input" value="Grocery list"></div>
+        <div class="flex flex-col gap-2"><label for="f-tags" class="text-base font-semibold wf-muted">Tags</label><input id="f-tags" class="wf-input" value="home, errands"></div>
+      </div>
+    </div>
+    <ul class="wf-note mt-4 list-disc pl-5">
+      <li>Search: caret only, no focus ring</li>
+      <li>Field: recessed well; focus brightens fill and adds an inner hairline</li>
+    </ul>
+  </section>
+
+  <!-- 5. List -->
+  <section data-screen="list" data-title="List rows" class="screen relative hidden w-full max-w-xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="flex h-20 items-center gap-4 px-7"><span class="wf-ph size-6 rounded-full" aria-hidden="true"></span>
+        <input id="list-q" type="text" aria-label="Search notes" placeholder="Search notes…" class="h-11 flex-1 bg-transparent text-2xl outline-none placeholder:text-neutral-500">
+      </div>
+      <div class="wf-divider"></div>
+      <div id="list-body" class="flex flex-col gap-1 p-3"></div>
+    </div>
+    <p class="wf-note mt-4">Hover a row to reveal delete · click to select · ↑/↓ to move · Delete to remove.</p>
+  </section>
+
+  <!-- 6a. Settings, single page -->
+  <section data-screen="settings-single" data-title="Settings · single" class="screen relative hidden w-full max-w-3xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="relative flex h-14 items-center px-5"><div class="flex gap-2.5"><span class="size-4 rounded-full bg-red-400"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span></div><h2 class="absolute inset-x-0 text-center text-lg font-semibold">Settings</h2></div>
+      <div id="set-single" class="flex flex-col gap-7 px-7 pb-7 pt-3"></div>
+    </div>
+  </section>
+
+  <!-- 6b. Settings, top tabs -->
+  <section data-screen="settings-tabs" data-title="Settings · tabs" class="screen relative hidden w-full max-w-3xl">
+    <div class="wf-panel overflow-hidden">
+      <div class="relative flex h-14 items-center px-5"><div class="flex gap-2.5"><span class="size-4 rounded-full bg-red-400"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span></div><h2 id="tabs-title" class="absolute inset-x-0 text-center text-lg font-semibold">Settings</h2></div>
+      <div class="px-7 pb-7 pt-2">
+        <div id="set-tabbar" role="tablist" aria-label="Settings sections" class="mx-auto mb-5 flex w-fit gap-1 rounded-2xl bg-neutral-200/70 p-1 ring-1 ring-neutral-300 dark:bg-neutral-800 dark:ring-neutral-700"></div>
+        <div id="set-tabpane" class="flex min-h-72 flex-col gap-7"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6c. Settings, sidebar -->
+  <section data-screen="settings-sidebar" data-title="Settings · sidebar" class="screen relative hidden w-full max-w-5xl">
+    <div class="wf-panel flex min-h-[560px] overflow-hidden">
+      <aside class="flex w-72 shrink-0 flex-col">
+        <div class="flex h-14 items-center gap-2.5 px-5"><span class="size-4 rounded-full bg-red-400"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span><span class="size-4 rounded-full bg-neutral-300 dark:bg-neutral-600"></span></div>
+        <div class="mx-3 mb-3 flex h-10 items-center gap-2 rounded-xl bg-neutral-200/70 px-3 ring-1 ring-neutral-300 dark:bg-neutral-800 dark:ring-neutral-700"><span class="wf-ph size-4 rounded-full"></span><input id="side-q" type="text" aria-label="Search settings" placeholder="Search" class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-neutral-500"></div>
+        <nav id="set-nav" aria-label="Settings sections" class="flex flex-col gap-0.5 px-3 pb-3"></nav>
+      </aside>
+      <div class="m-2 ml-0 flex-1 rounded-3xl bg-white/70 ring-1 ring-neutral-300 dark:bg-neutral-950/50 dark:ring-neutral-700">
+        <h2 id="side-title" class="px-12 pt-6 text-3xl font-bold tracking-tight">Appearance</h2>
+        <div id="set-sidepane" class="flex flex-col gap-7 px-7 pb-7 pt-5"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const html = String.raw;
+
+/* ---------- screens + routing ---------- */
+const screens = $$('.screen');
+const nav = $('#screen-nav');
+screens.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#' + s.dataset.screen;
+  a.textContent = s.dataset.title;
+  a.className = 'rounded-lg px-3 py-1.5 text-sm font-medium outline-none hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-500 aria-[current=page]:bg-neutral-900 aria-[current=page]:text-white dark:hover:bg-neutral-800 dark:aria-[current=page]:bg-white dark:aria-[current=page]:text-neutral-900';
+  nav.append(a);
+});
+function route() {
+  const id = location.hash.slice(1) || 'material';
+  const target = screens.find(s => s.dataset.screen === id) || screens[0];
+  screens.forEach(s => s.classList.toggle('hidden', s !== target));
+  $$('a', nav).forEach(a => a.toggleAttribute('aria-current', false) || (a.getAttribute('href') === '#' + target.dataset.screen && a.setAttribute('aria-current', 'page')));
+  if (target.dataset.screen === 'launcher') $('#lnch-q').focus();
+}
+addEventListener('hashchange', route);
+
+/* ---------- theme + backdrop ---------- */
+const themeBtn = $('#toggle-theme'), bgBtn = $('#toggle-bg');
+themeBtn.onclick = () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  themeBtn.textContent = dark ? 'Light' : 'Dark';
+  themeBtn.setAttribute('aria-pressed', dark);
+};
+bgBtn.onclick = () => {
+  const on = $('#backdrop').classList.toggle('hidden') === false;
+  bgBtn.textContent = on ? 'Hide backdrop' : 'Show backdrop';
+  bgBtn.setAttribute('aria-pressed', on);
+};
+
+/* ---------- 1. material tweaks ---------- */
+(() => {
+  const panel = $('[data-screen="material"] .wf-panel');
+  const core = panel.firstElementChild.nextElementSibling;
+  const apply = () => {
+    const blur = $('#tw-blur').value, tint = $('#tw-tint').value, bevel = $('#tw-bevel').value, r = +$('#tw-radius').value;
+    panel.style.borderRadius = r + 'px';
+    panel.style.padding = bevel + 'px';
+    panel.style.backdropFilter = `blur(${Math.min(blur, 8)}px)`;
+    core.style.borderRadius = Math.max(r - bevel, 0) + 'px';
+    core.style.backdropFilter = `blur(${blur}px)`;
+    core.style.background = `rgba(255,255,255,${tint / 100})`;
+  };
+  ['blur', 'tint', 'bevel', 'radius'].forEach(k => $('#tw-' + k).addEventListener('input', apply));
+  apply();
+})();
+
+/* ---------- 2. launcher ---------- */
+(() => {
+  const apps = ['Browser', 'Messages', 'Calendar', 'Terminal', 'Music', 'Passwords'];
+  const list = $('#lnch-list'), q = $('#lnch-q'), toast = $('#lnch-toast');
+  let shown = apps, idx = 0;
+  const calc = v => /^[\d\s.+\-*/()%]+$/.test(v) && /\d/.test(v) && /[+\-*/%]/.test(v)
+    ? (() => { try { return Function('"use strict";return (' + v + ')')(); } catch { return null; } })() : null;
+  function render() {
+    const v = q.value.trim(), c = calc(v);
+    shown = v ? apps.filter(a => a.toLowerCase().includes(v.toLowerCase())) : apps;
+    $('#lnch-label').textContent = c !== null ? 'Calculator' : v ? 'Results' : 'Suggested';
+    idx = Math.min(idx, Math.max(shown.length - 1, 0));
+    list.innerHTML = c !== null
+      ? `<li><button class="flex h-16 w-full items-center gap-4 rounded-2xl bg-neutral-300/70 px-4 text-left dark:bg-neutral-700" role="option" aria-selected="true"><span class="wf-ph size-9 rounded-xl"></span><span class="flex-1 text-xl font-semibold">${c}</span><span class="wf-muted">Result</span></button></li>`
+      : shown.map((a, i) => `<li><button data-i="${i}" role="option" aria-selected="${i === idx}" class="flex h-14 w-full items-center gap-4 rounded-2xl px-4 text-left outline-none hover:bg-neutral-200/70 aria-selected:bg-neutral-300/70 dark:hover:bg-neutral-800 dark:aria-selected:bg-neutral-700"><span class="wf-ph size-9 rounded-xl"></span><span class="flex-1 text-xl ${i === idx ? 'font-semibold' : 'font-medium'}">${a}</span><span class="wf-muted">Application</span></button></li>`).join('');
+    $('#lnch-empty').classList.toggle('hidden', c !== null || shown.length > 0);
+  }
+  const open = i => { if (shown[i]) toast.textContent = `Opening ${shown[i]}…`; };
+  q.addEventListener('input', () => { idx = 0; toast.textContent = ''; render(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { idx = (idx + 1) % Math.max(shown.length, 1); render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { idx = (idx - 1 + shown.length) % Math.max(shown.length, 1); render(); e.preventDefault(); }
+    if (e.key === 'Enter') open(idx);
+  });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { idx = +b.dataset.i; render(); open(idx); } });
+  render();
+})();
+
+/* ---------- 3. note ---------- */
+(() => {
+  const t = $('#note-title'), bar = $('#note-title-bar');
+  t.addEventListener('input', () => bar.textContent = t.value || 'Untitled');
+  const body = $('#note-body'), gone = $('#note-deleted');
+  $('#note-delete').onclick = () => { body.classList.add('hidden'); gone.classList.remove('hidden'); };
+  $('#note-undo').onclick = () => { body.classList.remove('hidden'); gone.classList.add('hidden'); };
+})();
+
+/* ---------- 5. list ---------- */
+(() => {
+  let notes = {
+    Pinned: [{ t: 'Reading list' }, { t: 'Weekend plans' }],
+    'All notes': [
+      { t: 'Grocery list', p: 'Oat milk, eggs, coffee filters, lemons' },
+      { t: 'Notes features', p: 'Search, pinning, and a quick way to archive old notes' },
+      { t: 'Ideas for the launcher', p: 'Calculator results inline, recent files, clipboard history' },
+      { t: 'Trip packing', p: 'Passport, chargers, rain jacket' }]
+  };
+  let sel = 'Grocery list';
+  const body = $('#list-body'), q = $('#list-q');
+  function render() {
+    const f = q.value.toLowerCase();
+    body.innerHTML = Object.entries(notes).map(([g, rows]) => {
+      const r = rows.filter(n => !f || (n.t + (n.p || '')).toLowerCase().includes(f));
+      if (!r.length) return '';
+      return `<div class="flex h-8 items-center px-4 text-base font-medium wf-muted">${g}</div>` + r.map(n => `
+        <div class="group relative flex rounded-2xl hover:bg-neutral-200/60 dark:hover:bg-neutral-800 ${sel === n.t ? 'bg-neutral-300/70 dark:bg-neutral-700' : ''}">
+          <button data-t="${n.t}" class="flex min-h-[${n.p ? 76 : 60}px] min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-2xl py-2 pl-4 pr-16 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+            <span class="truncate text-lg ${n.p ? 'font-semibold' : 'font-medium'}">${n.t}</span>
+            ${n.p ? `<span class="truncate text-base wf-muted">${n.p}</span>` : ''}
+          </button>
+          <button data-del="${n.t}" aria-label="Delete note ${n.t}" class="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl opacity-0 outline-none hover:bg-neutral-300 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-blue-500 group-hover:opacity-100 ${sel === n.t ? 'opacity-100' : ''} dark:hover:bg-neutral-600"><span class="wf-ph size-5"></span></button>
+        </div>`).join('');
+    }).join('') || '<p class="px-4 py-8 text-center wf-muted">No notes</p>';
+  }
+  const flat = () => Object.values(notes).flat().map(n => n.t);
+  const remove = t => { for (const g in notes) notes[g] = notes[g].filter(n => n.t !== t); if (sel === t) sel = null; render(); };
+  body.addEventListener('click', e => {
+    const d = e.target.closest('[data-del]'); if (d) return remove(d.dataset.del);
+    const b = e.target.closest('[data-t]'); if (b) { sel = b.dataset.t; render(); }
+  });
+  q.addEventListener('input', render);
+  document.addEventListener('keydown', e => {
+    if ($('[data-screen="list"]').classList.contains('hidden')) return;
+    const all = flat(), i = all.indexOf(sel);
+    if (e.target === q && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.key === 'ArrowDown') { sel = all[Math.min(i + 1, all.length - 1)]; render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { sel = all[Math.max(i - 1, 0)]; render(); e.preventDefault(); }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && sel && e.target.tagName !== 'INPUT') remove(sel);
+  });
+  render();
+})();
+
+/* ---------- 6. settings (one data set, three layouts) ---------- */
+const sw = (label, on) => `<input type="checkbox" role="switch" class="wf-switch" aria-label="${label}" ${on ? 'checked' : ''}>`;
+const sel = (label, opts) => `<select aria-label="${label}" class="wf-btn h-10 min-w-36">${opts.map(o => `<option>${o}</option>`).join('')}</select>`;
+const rng = (label, v) => `<input type="range" aria-label="${label}" value="${v}" class="w-56 accent-blue-600">`;
+const keys = k => `<span class="flex gap-1.5">${k.map(x => `<kbd class="wf-kbd">${x}</kbd>`).join('')}</span>`;
+const row = (t, d, ctl) => `<div class="flex min-h-16 items-center gap-6 px-5 [&+&]:border-t [&+&]:border-neutral-300 dark:[&+&]:border-neutral-700"><div class="flex-1 py-2"><div class="text-lg font-medium">${t}</div>${d ? `<div class="text-base wf-muted">${d}</div>` : ''}</div>${ctl}</div>`;
+const group = (title, rows) => `<section><h3 class="mb-2 px-5 text-base font-semibold wf-muted">${title}</h3><div class="wf-well">${rows.join('')}</div></section>`;
+
+const SECTIONS = {
+  General: [group('Startup', [row('Open at login', '', sw('Open at login', 1)), row('Show in menu bar', 'Keeps a quick-note button next to the clock.', sw('Show in menu bar', 1))])],
+  Appearance: [
+    group('Theme', [row('Appearance', '', sel('Appearance', ['Match system', 'Light', 'Dark'])), row('Accent colour', '', sel('Accent colour', ['Blue', 'Violet', 'Pink', 'Orange', 'Teal']))]),
+    group('Glass', [row('Tint', 'How much the glass covers what is behind it.', rng('Tint', 64)), row('Blur', '', rng('Blur', 55)), row('Reduce transparency', 'Replaces glass with a solid surface.', sw('Reduce transparency', 0))])],
+  Notes: [group('Notes', [row('New note size', '', sel('New note size', ['Medium', 'Small', 'Large'])), row('Text size', '', rng('Text size', 45)), row('Notes folder', '~/Documents/Notes', '<button class="wf-btn">Choose…</button>')])],
+  Shortcuts: [group('Shortcuts', [row('New note', '', keys(['⌥', 'N'])), row('Show all notes', '', keys(['⌥', 'Space']))])],
+  Sync: [group('Sync', [row('Sync notes', 'Keep notes up to date across devices.', sw('Sync notes', 1)), row('Sync now', '', '<button class="wf-btn">Sync</button>')])],
+  Privacy: [group('Privacy', [row('Lock with password', '', sw('Lock with password', 0)), row('Share analytics', '', sw('Share analytics', 0))])],
+  Advanced: [group('Advanced', [row('Reset settings', 'Restores every option to its default.', '<button class="wf-btn">Reset…</button>')])],
+  About: [group('About', [row('Version', '', '<span class="wf-muted">1.0.0</span>'), row('Check for updates', '', '<button class="wf-btn">Check</button>')])]
+};
+
+// single page: General, Notes, Shortcuts stacked
+$('#set-single').innerHTML = ['General', 'Notes', 'Shortcuts'].flatMap(k => SECTIONS[k]).join('');
+
+// top tabs
+(() => {
+  const tabs = ['General', 'Appearance', 'Notes', 'Shortcuts'];
+  const bar = $('#set-tabbar'), pane = $('#set-tabpane');
+  let cur = 'Appearance';
+  function render() {
+    bar.innerHTML = tabs.map(t => `<button role="tab" class="wf-tab" ${t === cur ? 'aria-current="page" aria-selected="true"' : 'aria-selected="false"'} data-t="${t}"><span class="wf-ph size-5"></span>${t}</button>`).join('');
+    pane.innerHTML = SECTIONS[cur].join('');
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { cur = b.dataset.t; render(); } });
+  render();
+})();
+
+// sidebar
+(() => {
+  const names = Object.keys(SECTIONS), nav = $('#set-nav'), pane = $('#set-sidepane'), q = $('#side-q');
+  let cur = 'Appearance';
+  function render() {
+    const f = q.value.toLowerCase();
+    nav.innerHTML = names.filter(n => n.toLowerCase().includes(f)).map(n => `<button class="wf-nav" data-n="${n}" ${n === cur ? 'aria-current="page"' : ''}><span class="wf-ph size-7 rounded-lg"></span>${n}</button>`).join('');
+    $('#side-title').textContent = cur;
+    pane.innerHTML = SECTIONS[cur].join('');
+  }
+  nav.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { cur = b.dataset.n; render(); } });
+  q.addEventListener('input', render);
+  render();
+})();
+
+route();
+</script>
+</body>
+</html>
