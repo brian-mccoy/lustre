@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "lustre",
-  "homepage": "https://YOUR-USERNAME.github.io/lustre",
+  "homepage": "https://brian-mccoy.github.io/lustre",
   "items": [
     {
       "name": "lustre-theme",
@@ -129,7 +129,7 @@
       "title": "Lustre glass stylesheet",
       "description": "The glass material and its surfaces as one stylesheet. Not meant to be edited in an app.",
       "registryDependencies": [
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-theme.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-theme.json"
       ],
       "files": [
         {
@@ -146,7 +146,7 @@
       "description": "Icons named by meaning, drawn from SVGs as CSS masks. Current set: Framework7 Icons.",
       "registryDependencies": [
         "utils",
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-glass.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
       ],
       "files": [
         {
@@ -171,7 +171,7 @@
       "description": "The glass sheet, plus chip, well, code and divider surfaces.",
       "registryDependencies": [
         "utils",
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-glass.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
       ],
       "files": [
         {
@@ -187,7 +187,7 @@
       "description": "A 40px launcher or menu row with a selected state.",
       "registryDependencies": [
         "utils",
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-glass.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
       ],
       "files": [
         {
@@ -203,8 +203,8 @@
       "description": "The 56px search field at the top of a launcher.",
       "registryDependencies": [
         "utils",
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-glass.json",
-        "https://YOUR-USERNAME.github.io/lustre/r/icon.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json",
+        "https://brian-mccoy.github.io/lustre/r/icon.json"
       ],
       "files": [
         {
@@ -220,7 +220,7 @@
       "description": "An action label followed by the keys that trigger it.",
       "registryDependencies": [
         "utils",
-        "https://YOUR-USERNAME.github.io/lustre/r/lustre-glass.json"
+        "https://brian-mccoy.github.io/lustre/r/lustre-glass.json"
       ],
       "files": [
         {
@@ -235,11 +235,11 @@
       "title": "Launcher",
       "description": "A Raycast-style launcher: search field, suggested list and a footer with key hints.",
       "registryDependencies": [
-        "https://YOUR-USERNAME.github.io/lustre/r/glass.json",
-        "https://YOUR-USERNAME.github.io/lustre/r/icon.json",
-        "https://YOUR-USERNAME.github.io/lustre/r/list-row.json",
-        "https://YOUR-USERNAME.github.io/lustre/r/search-field.json",
-        "https://YOUR-USERNAME.github.io/lustre/r/key-hint.json"
+        "https://brian-mccoy.github.io/lustre/r/glass.json",
+        "https://brian-mccoy.github.io/lustre/r/icon.json",
+        "https://brian-mccoy.github.io/lustre/r/list-row.json",
+        "https://brian-mccoy.github.io/lustre/r/search-field.json",
+        "https://brian-mccoy.github.io/lustre/r/key-hint.json"
       ],
       "files": [
         {

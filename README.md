@@ -19,13 +19,9 @@ Lustre is a thick, refracting glass material (a lightly blurred bevel band aroun
 
 Installing any component pulls in the stylesheet and theme it needs.
 
-## Publish it (once)
+## Publishing
 
-1. Create a public GitHub repo named `lustre` and push this folder to `main`.
-2. Replace `YOUR-USERNAME` in `package.json` with your GitHub username.
-3. In the repo settings, set Pages to deploy from GitHub Actions.
-
-Every push to `main` then rebuilds the registry and publishes it to `https://YOUR-USERNAME.github.io/lustre/r/<item>.json`.
+Every push to `main` then rebuilds the registry and publishes it to `https://brian-mccoy.github.io/lustre/r/<item>.json`.
 
 To build locally: `npm install && npm run registry:build`. Output goes to `public/r`.
 
@@ -36,7 +32,7 @@ The app needs shadcn set up already (`npx shadcn@latest init`) with Tailwind v4.
 Register the registry once per app:
 
 ```sh
-npx shadcn@latest registry add @lustre=https://YOUR-USERNAME.github.io/lustre/r/{name}.json
+npx shadcn@latest registry add @lustre=https://brian-mccoy.github.io/lustre/r/{name}.json
 ```
 
 Then install what you need:

@@ -1,6 +1,6 @@
 """Writes registry.json from tokens.json.
 
-Usage: python3 scripts/build-registry.py tokens.json registry.json https://YOUR-USERNAME.github.io/lustre
+Usage: python3 scripts/build-registry.py tokens.json registry.json https://brian-mccoy.github.io/lustre
 
 The base URL is where the registry is hosted. Items that depend on other
 Lustre items reference them by full URL, so it has to be right.
